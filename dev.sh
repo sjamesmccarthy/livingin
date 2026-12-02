@@ -4,22 +4,24 @@
 
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
+source ../_dev-https/https.sh || { echo "Missing ../_dev-https (shared HTTPS helper)" >&2; exit 1; }
 
 PHP_HOST="127.0.0.1"
-PHP_PORT="8001"
+PHP_PORT="${PORT:-8001}"
 
 cleanup() {
     echo
     echo "Stopping dev server..."
-    kill "$PHP_PID" 2>/dev/null || true
-    wait "$PHP_PID" 2>/dev/null || true
+    kill "${PROXY_PID:-}" "${PHP_PID:-}" 2>/dev/null || true
+    wait ${PHP_PID:-} 2>/dev/null || true
 }
 trap cleanup EXIT INT TERM
 
-php -S "${PHP_HOST}:${PHP_PORT}" -t . router.php &
+start_https_proxy "$PHP_PORT"
+php "${PHP_HTTPS_FLAGS[@]}" -S "${PHP_HOST}:${INNER_PORT}" -t . router.php &
 PHP_PID=$!
 
-echo "PHP server: http://${PHP_HOST}:${PHP_PORT}"
+echo "PHP server: https://localhost:${PHP_PORT}"
 echo "Press Ctrl+C to stop."
 
 wait "$PHP_PID"
