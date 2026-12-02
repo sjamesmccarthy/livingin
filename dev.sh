@@ -7,7 +7,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 source ../_dev-https/https.sh || { echo "Missing ../_dev-https (shared HTTPS helper)" >&2; exit 1; }
 
 PHP_HOST="127.0.0.1"
-PHP_PORT="${PORT:-8001}"
+PHP_PORT=8007   # fixed: each site has its own port
 
 cleanup() {
     echo

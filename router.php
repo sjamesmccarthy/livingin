@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Router for `php -S localhost:3006 router.php`, mapping the hyphenated
+ * Router for `php -S localhost:8007 router.php`, mapping the hyphenated
  * public URLs (matching the source Next.js site) to this repo's directory
  * names (e.g. /carson-city -> /carsoncity/index.php).
  */
