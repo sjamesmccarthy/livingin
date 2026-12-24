@@ -1188,3 +1188,7 @@ realscout-simple-search {
   height: 32px;
   width: auto;
 }
+
+p.intro-quote a {
+  text-decoration: none;
+}
