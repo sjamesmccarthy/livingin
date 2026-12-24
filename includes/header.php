@@ -120,7 +120,7 @@ $navLinks = [
     ['Living In Northern Nevada', hub_href()],
     ['Relocation', main_site_href('/resources/moving-from-california-to-northern-nevada')],
     ['Blog', main_site_href('/blog')],
-    ['Reviews', main_site_href('/reviews')],
+    ['Testimonials', main_site_href('/reviews')],
     ['Lending', main_site_href('/financing')],
     ['Resources', main_site_href('/resources')],
 ];
