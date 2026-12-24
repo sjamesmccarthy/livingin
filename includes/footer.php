@@ -27,7 +27,7 @@ $footerNavColumns = [
             ['label' => 'Meet the Team', 'href' => main_site_href('/about-mccarthy-group')],
             ['label' => 'Blog', 'href' => main_site_href('/blog')],
             ['label' => 'Testimonials', 'href' => main_site_href('/reviews')],
-            ['label' => 'Leave a Review', 'href' => main_site_href('/leave-a-review')],
+            ['label' => 'Leave a Testimonial', 'href' => main_site_href('/leave-a-review')],
         ],
     ],
     [
@@ -66,7 +66,7 @@ $footerNavColumns = [
             ['label' => 'Moving from California to NV', 'href' => main_site_href('/resources/moving-from-california-to-northern-nevada')],
             ['label' => 'Living in Northern Nevada', 'href' => main_site_href('/resources/living-in-northern-nevada')],
             ['label' => 'Find a Realtor', 'href' => main_site_href('/find-a-realtor-northern-nevada')],
-            ['label' => 'Financing', 'href' => main_site_href('/financing')],
+            ['label' => 'Lending', 'href' => main_site_href('/financing')],
             ['label' => 'Conventional Mortgage Calculator', 'href' => 'https://www.omglending.com/conventional-mortgage-calculator/'],
             ['label' => 'VA Mortgage Calculator', 'href' => 'https://www.omglending.com/va-mortgage-calculator/'],
             ['label' => 'FHA Mortgage Calculator', 'href' => 'https://www.omglending.com/fha-mortgage-calculator/'],
