@@ -27,7 +27,7 @@ $allCities = [
 
 <div class="content-band">
   <div class="container">
-    <p class="intro-quote">James and Michele McCarthy of McCarthy Group at Dickson Realty serve buyers and sellers across Northern Nevada. Pick a community below for neighborhood-level pricing, lifestyle, and buying guidance.</p>
+    <p class="intro-quote"><a href="<?= htmlspecialchars(main_site_href('/about-mccarthy-group')) ?>">James and Michele McCarthy</a> of <a href="<?= htmlspecialchars(main_site_href('/')) ?>">McCarthy Group</a> at Dickson Realty serve buyers and sellers across Northern Nevada. Pick a community below for neighborhood-level pricing, lifestyle, and buying guidance.</p>
 
     <div class="city-grid">
       <?php foreach ($allCities as $city): ?>
