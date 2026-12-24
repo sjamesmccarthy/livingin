@@ -83,10 +83,6 @@ $footerNavColumns = [
             ['label' => 'BestRealtorInCarsonCity.com', 'href' => main_site_href('/about-mccarthy-group')],
             ['label' => 'SellingNevadaRealEstate.com', 'href' => main_site_href('/sell-my-home-northern-nevada')],
             ['label' => 'SoldNevada.com', 'href' => main_site_href('/buy-a-home-northern-nevada')],
-            ['label' => 'HomeValuesInCarsonCity.com', 'href' => city_guide_href('carson-city')],
-            ['label' => 'HomeValuesInRenoSparks.com', 'href' => city_guide_href('reno')],
-            ['label' => 'HomeValuesInMinden.com', 'href' => city_guide_href('minden')],
-            ['label' => 'HomeValuesInGardnerville.com', 'href' => city_guide_href('gardnerville')],
         ],
     ],
 ];
