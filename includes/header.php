@@ -121,7 +121,7 @@ $navLinks = [
     ['Relocation', main_site_href('/resources/moving-from-california-to-northern-nevada')],
     ['Blog', main_site_href('/blog')],
     ['Reviews', main_site_href('/reviews')],
-    ['Finance', main_site_href('/financing')],
+    ['Lending', main_site_href('/financing')],
     ['Resources', main_site_href('/resources')],
 ];
 $buyHref = main_site_href('/buy-a-home-northern-nevada');
