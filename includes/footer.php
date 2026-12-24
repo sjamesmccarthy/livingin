@@ -8,7 +8,7 @@ require_once __DIR__ . '/site-links.php';
 
 $footerAgents = [
     ['name' => 'James McCarthy', 'phone' => '(775) 495-7061', 'email' => 'jmccarthy@dicksonrealty.com', 'license' => 'NV S.204824'],
-    ['name' => 'Michele McCarthy', 'phone' => '(775) 622-6061', 'email' => 'mmccarthy@dicksonrealty.com', 'license' => 'NV BS.014763'],
+    ['name' => 'Michele McCarthy', 'phone' => '(775) 622-6061', 'email' => 'mmccarthy@dicksonrealty.com', 'license' => 'NV BS.146763'],
 ];
 
 // Same brand icon shapes (24x24, filled) as mccarthygrouprealty.com's footer.
