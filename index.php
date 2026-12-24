@@ -23,15 +23,12 @@ $allCities = [
 ];
 ?>
 
-<div class="header-band">
-  <div class="container">
-    <h1>Northern Nevada City Guides</h1>
-    <p>James and Michele McCarthy of McCarthy Group at Dickson Realty serve buyers and sellers across Northern Nevada. Pick a community below for neighborhood-level pricing, lifestyle, and buying guidance.</p>
-  </div>
-</div>
+<?php page_hero('/assets/images/hero-2.jpg', 'McCarthy Group', 'Northern Nevada', 'City Guides'); ?>
 
 <div class="content-band">
   <div class="container">
+    <p class="intro-quote">James and Michele McCarthy of McCarthy Group at Dickson Realty serve buyers and sellers across Northern Nevada. Pick a community below for neighborhood-level pricing, lifestyle, and buying guidance.</p>
+
     <div class="city-grid">
       <?php foreach ($allCities as $city): ?>
         <a class="city-card" href="<?= htmlspecialchars(city_guide_href($city['slug'])) ?>">
@@ -50,11 +47,7 @@ $allCities = [
       for market timing, financing, and relocation guides.
     </p>
 
-    <div class="contact-cta">
-      <h2>Not sure which community fits you best?</h2>
-      <p>Tell us what matters most &mdash; commute, schools, acreage, views, or walkability &mdash; and we'll point you toward the right Northern Nevada neighborhoods.</p>
-      <a class="btn" href="<?= htmlspecialchars(main_site_href('/#contact')) ?>">Get in Touch</a>
-    </div>
+    <?php cta_box('Not sure which community', 'fits you best?', 'Tell us what matters most — commute, schools, acreage, views, or walkability — and we\'ll point you toward the right Northern Nevada neighborhoods.'); ?>
   </div>
 </div>
 

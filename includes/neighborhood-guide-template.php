@@ -25,13 +25,7 @@ if (!empty($data['faqs'])) {
 }
 ?>
 
-<div class="header-band">
-  <div class="container">
-    <p class="back-to-city-link"><a href="<?= htmlspecialchars(city_guide_href($data['citySlug'])) ?>"><?= htmlspecialchars($data['cityName']) ?> Real Estate</a></p>
-    <h1><?= htmlspecialchars($data['title']) ?></h1>
-    <p><?= htmlspecialchars($data['intro']) ?></p>
-  </div>
-</div>
+<?php page_hero(hero_image($data['citySlug']), $data['cityName'] . ' Real Estate', $data['title'], null, city_guide_href($data['citySlug'])); ?>
 
 <iframe
   class="map-embed"
@@ -55,6 +49,8 @@ if (!empty($data['faqs'])) {
   <div class="container">
     <div class="content-layout">
       <div class="content-main">
+
+        <p class="intro-quote"><?= htmlspecialchars($data['intro']) ?></p>
 
         <?php foreach ($data['sections'] as $section): ?>
           <div id="<?= slugify_heading($section['heading']) ?>" class="guide-section">
@@ -88,31 +84,27 @@ if (!empty($data['faqs'])) {
         <?php endif; ?>
 
         <?php if (!empty($data['faqs'])): ?>
-          <div id="faqs" class="guide-section">
-            <h2>Frequently Asked Questions</h2>
+          <div id="faqs" class="faq-panel">
+            <h2><span class="eyebrow">Good To Know</span> <span class="section-title">Frequently Asked <em>Questions</em></span></h2>
             <?php foreach ($data['faqs'] as $faq): ?>
-              <div class="faq-item">
-                <h3><?= htmlspecialchars($faq['question']) ?></h3>
+              <details class="faq-item">
+                <summary><h3><?= htmlspecialchars($faq['question']) ?></h3></summary>
                 <p>
                   <?= htmlspecialchars($faq['answer']) ?>
                   <?php if (!empty($faq['linkHref'])): $ext = str_starts_with($faq['linkHref'], 'http'); ?>
                     <a href="<?= htmlspecialchars($faq['linkHref']) ?>"<?= $ext ? ' target="_blank" rel="noopener noreferrer"' : '' ?>><?= htmlspecialchars($faq['linkText'] ?? $faq['linkHref']) ?></a>
                   <?php endif; ?>
                 </p>
-              </div>
+              </details>
             <?php endforeach; ?>
-            <p>Have a question about <?= htmlspecialchars($data['title']) ?> that isn't covered here?
-              <a href="<?= htmlspecialchars(main_site_href('/#hero-search')) ?>">Search current listings</a> or
+            <p class="faq-after">Have a question about <?= htmlspecialchars($data['title']) ?> that isn't covered here?
+              <a href="<?= htmlspecialchars(main_site_href('/#featured-properties')) ?>">Search current listings</a> or
               <a href="<?= htmlspecialchars(main_site_href('/#home-valuation')) ?>">get a home valuation</a> to talk with McCarthy Group directly.
             </p>
           </div>
         <?php endif; ?>
 
-        <div class="contact-cta">
-          <h2>Ready to Explore <?= htmlspecialchars($data['title']) ?>?</h2>
-          <p>Let's talk about what you're looking for in <?= htmlspecialchars($data['title']) ?> and the surrounding area. No pressure &mdash; just a practical, honest conversation about what's possible.</p>
-          <a class="btn" href="<?= htmlspecialchars(main_site_href('/#contact')) ?>">Get in Touch</a>
-        </div>
+        <?php cta_box('Ready to Explore', $data['title'] . '?', "Let's talk about what you're looking for in " . $data['title'] . " and the surrounding area. No pressure — just a practical, honest conversation about what's possible."); ?>
 
       </div>
 
