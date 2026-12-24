@@ -23,7 +23,7 @@ $allCities = [
 ];
 ?>
 
-<?php page_hero('/assets/images/hero-2.jpg', 'McCarthy Group', 'Northern Nevada', 'City Guides'); ?>
+<?php page_hero('/assets/images/hero-2.jpg', 'McCarthy Group', 'Living In', 'Northern Nevada'); ?>
 
 <div class="content-band">
   <div class="container">
