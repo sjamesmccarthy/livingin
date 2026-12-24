@@ -26,7 +26,7 @@ $footerNavColumns = [
             ['label' => 'Home', 'href' => main_site_href('/')],
             ['label' => 'Meet the Team', 'href' => main_site_href('/about-mccarthy-group')],
             ['label' => 'Blog', 'href' => main_site_href('/blog')],
-            ['label' => 'Reviews', 'href' => main_site_href('/reviews')],
+            ['label' => 'Testimonials', 'href' => main_site_href('/reviews')],
             ['label' => 'Leave a Review', 'href' => main_site_href('/leave-a-review')],
         ],
     ],
@@ -35,7 +35,7 @@ $footerNavColumns = [
         'links' => [
             ['label' => 'Why Buy With Us', 'href' => main_site_href('/buy-a-home-northern-nevada')],
             ['label' => 'Why List With Us', 'href' => main_site_href('/sell-my-home-northern-nevada')],
-            ['label' => 'Finance', 'href' => main_site_href('/financing')],
+            ['label' => 'Lending', 'href' => main_site_href('/financing')],
         ],
     ],
     [
