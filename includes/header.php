@@ -135,21 +135,49 @@ $sellHref = main_site_href('/sell-my-home-northern-nevada');
       <?php endforeach; ?>
     </nav>
 
-    <button type="button" class="mobile-menu-toggle" aria-label="Open navigation menu" onclick="document.getElementById('mobile-menu').classList.add('open')">
+    <button type="button" class="mobile-menu-toggle" aria-label="Open navigation menu" onclick="document.getElementById('mobile-menu').classList.add('open'); document.body.style.overflow = 'hidden';">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"></path></svg>
     </button>
   </div>
 </header>
 
-<div id="mobile-menu" class="mobile-menu">
-  <div class="mobile-menu-close">
-    <button type="button" aria-label="Close navigation menu" onclick="document.getElementById('mobile-menu').classList.remove('open')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 7.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></button>
+<div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mobile-menu-top">
+    <div class="logos">
+      <a class="brand" href="<?= htmlspecialchars(main_site_href('/')) ?>">
+        <img class="mccarthy-logo" src="/assets/images/mccarthy-group-logo-2048-gold.jpg" alt="McCarthy Group">
+        <span class="brand-name">McCarthy Group</span>
+      </a>
+      <div class="divider"></div>
+      <img class="dickson-logo" src="/assets/images/dickson_logo.webp" alt="Dickson Realty">
+    </div>
+    <button type="button" class="mobile-menu-close" aria-label="Close navigation menu" onclick="document.getElementById('mobile-menu').classList.remove('open'); document.body.style.overflow = '';"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   </div>
-  <a href="<?= htmlspecialchars($buyHref) ?>">Buy</a>
-  <a href="<?= htmlspecialchars($sellHref) ?>">Sell</a>
-  <?php foreach ($navLinks as [$label, $href]): ?>
-    <a href="<?= htmlspecialchars($href) ?>"><?= htmlspecialchars($label) ?></a>
-  <?php endforeach; ?>
+
+  <nav class="mobile-menu-links" aria-label="Mobile">
+    <?php foreach (array_merge([['Home', main_site_href('/')], ['Buy', $buyHref], ['Sell', $sellHref]], $navLinks) as [$label, $href]): ?>
+      <a href="<?= htmlspecialchars($href) ?>"<?= $href === $canonicalPath ? ' aria-current="page"' : '' ?>><?= htmlspecialchars($label) ?></a>
+    <?php endforeach; ?>
+  </nav>
+
+  <div class="mobile-menu-contact">
+    <a class="row" href="tel:+17753910565">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      (775) 391-0565
+    </a>
+    <a class="row email" href="mailto:mccarthygroup@mccarthygrouprealty.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/></svg>
+      <span>mccarthygroup@mccarthygrouprealty.com</span>
+    </a>
+    <div class="social">
+      <a href="https://facebook.com/REALTORsoldnevada" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      <a href="https://instagram.com/REALTORsoldnevada" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01" stroke-width="2"/></svg></a>
+      <a href="https://g.page/r/CXaCAoeDUVXzEAI/review" target="_blank" rel="noopener noreferrer" aria-label="Google"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 6.5A9 9 0 1 0 21 11.5h-9"/></svg></a>
+      <a href="https://tiktok.com/@soldnevada" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v12.5a4.5 4.5 0 1 1-4.5-4.5M14 3c.5 3 2.5 5 5.5 5.5"/></svg></a>
+      <a href="https://youtube.com/@soldnevada" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
+      <a href="https://x.com/SoldNevada" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.5 16H20L8.5 4zM4 20l6.8-7.3M20 4l-6.8 7.3"/></svg></a>
+    </div>
+  </div>
 </div>
 
 <script>
