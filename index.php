@@ -32,7 +32,7 @@ $allCities = [
     <div class="city-grid">
       <?php foreach ($allCities as $city): ?>
         <a class="city-card" href="<?= htmlspecialchars(city_guide_href($city['slug'])) ?>">
-          <div class="thumb" style="background-image:url('<?= htmlspecialchars($city['img']) ?>');"></div>
+          <div class="thumb" role="img" aria-label="<?= htmlspecialchars($city['name']) ?>, Nevada" style="background-image:url('<?= htmlspecialchars($city['img']) ?>');"></div>
           <div class="body">
             <h2><?= htmlspecialchars($city['name']) ?></h2>
             <p class="teaser"><?= htmlspecialchars($city['teaser']) ?></p>

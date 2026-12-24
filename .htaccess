@@ -8,6 +8,16 @@ RewriteRule ^(includes|scss|node_modules)/ - [F,L]
 RewriteRule ^(config|router)\.php$ - [F,L]
 RewriteRule ^(package(-lock)?\.json|composer\.(json|lock)|README\.md|dev\.sh|serve\.sh)$ - [F,L]
 
+# Guides that moved to their own sites; those are now the canonical versions.
+RewriteRule ^dayton/?$ https://livingindaytonvalley.com/ [R=301,L]
+RewriteRule ^dayton/(dayton-valley|santa-maria-ranch|new-empire|sutro-heights|riverpark)/?$ https://livingindaytonvalley.com/dayton/$1 [R=301,L]
+RewriteRule ^fernley/?$ https://livinginfernley.com/ [R=301,L]
+RewriteRule ^yerington/?$ https://livinginyerington.com/ [R=301,L]
+
+# One canonical address: the bare domain over https.
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://livinginnorthernnevada.com/$1 [R=301,L]
+
 # Agent endpoints
 RewriteRule ^mcp/?$ mcp.php [L]
 
@@ -25,16 +35,8 @@ RewriteRule ^(.*)$ md.php?path=$1 [L,QSA]
 
 RewriteRule ^northern-nevada-city-guides/?$ index.php [L]
 
-RewriteRule ^dayton/dayton-valley/?$ dayton/dayton-valley/index.php [L]
-RewriteRule ^dayton/santa-maria-ranch/?$ dayton/santa-maria-ranch/index.php [L]
-RewriteRule ^dayton/new-empire/?$ dayton/new-empire/index.php [L]
-RewriteRule ^dayton/sutro-heights/?$ dayton/sutro-heights/index.php [L]
-RewriteRule ^dayton/riverpark/?$ dayton/riverpark/index.php [L]
-RewriteRule ^dayton/?$ dayton/index.php [L]
 RewriteRule ^washoe-valley/?$ washoe-valley/index.php [L]
 RewriteRule ^incline-village/?$ incline-village/index.php [L]
 RewriteRule ^spanish-springs/?$ spanish-springs/index.php [L]
 RewriteRule ^verdi/?$ verdi/index.php [L]
-RewriteRule ^fernley/?$ fernley/index.php [L]
-RewriteRule ^yerington/?$ yerington/index.php [L]
 RewriteRule ^smith-valley/?$ smith-valley/index.php [L]

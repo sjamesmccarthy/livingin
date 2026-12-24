@@ -9,20 +9,29 @@
 $map = [
     '/northern-nevada-city-guides' => '/index.php',
 
-    '/dayton' => '/dayton/index.php',
-    '/dayton/dayton-valley' => '/dayton/dayton-valley/index.php',
-    '/dayton/santa-maria-ranch' => '/dayton/santa-maria-ranch/index.php',
-    '/dayton/new-empire' => '/dayton/new-empire/index.php',
-    '/dayton/sutro-heights' => '/dayton/sutro-heights/index.php',
-    '/dayton/riverpark' => '/dayton/riverpark/index.php',
     '/washoe-valley' => '/washoe-valley/index.php',
     '/incline-village' => '/incline-village/index.php',
     '/spanish-springs' => '/spanish-springs/index.php',
     '/verdi' => '/verdi/index.php',
-    '/fernley' => '/fernley/index.php',
-    '/yerington' => '/yerington/index.php',
     '/smith-valley' => '/smith-valley/index.php',
 ];
+
+// Guides that moved to their own sites; those are now the canonical versions.
+$moved = [
+    '/dayton' => 'https://livingindaytonvalley.com/',
+    '/dayton/dayton-valley' => 'https://livingindaytonvalley.com/dayton/dayton-valley',
+    '/dayton/santa-maria-ranch' => 'https://livingindaytonvalley.com/dayton/santa-maria-ranch',
+    '/dayton/new-empire' => 'https://livingindaytonvalley.com/dayton/new-empire',
+    '/dayton/sutro-heights' => 'https://livingindaytonvalley.com/dayton/sutro-heights',
+    '/dayton/riverpark' => 'https://livingindaytonvalley.com/dayton/riverpark',
+    '/fernley' => 'https://livinginfernley.com/',
+    '/yerington' => 'https://livinginyerington.com/',
+];
+$requested = rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
+if (isset($moved[$requested])) {
+    header('Location: ' . $moved[$requested], true, 301);
+    return true;
+}
 
 if ($_SERVER['REQUEST_URI'] === '/mcp') { require __DIR__ . '/mcp.php'; return true; }
 if (stripos($_SERVER['HTTP_ACCEPT'] ?? '', 'text/markdown') !== false && !isset($_SERVER['HTTP_X_MD_INTERNAL'])

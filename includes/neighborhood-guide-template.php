@@ -135,7 +135,7 @@ if (!empty($data['faqs'])) {
         'name' => $faq['question'],
         'acceptedAnswer' => [
             '@type' => 'Answer',
-            'text' => isset($faq['linkHref']) ? $faq['answer'] . ' ' . $faq['linkHref'] : $faq['answer'],
+            'text' => isset($faq['linkHref']) ? $faq['answer'] . ' ' . (str_starts_with($faq['linkHref'], '/') ? SITE_URL . $faq['linkHref'] : $faq['linkHref']) : $faq['answer'],
         ],
     ], $data['faqs']),
 ], JSON_UNESCAPED_SLASHES) ?>
@@ -146,11 +146,12 @@ if (!empty($data['faqs'])) {
 <?= json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'BreadcrumbList',
-    'itemListElement' => [
-        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => SITE_URL . '/'],
-        ['@type' => 'ListItem', 'position' => 2, 'name' => $data['cityName'], 'item' => SITE_URL . '/' . $data['citySlug']],
-        ['@type' => 'ListItem', 'position' => 3, 'name' => $data['title'], 'item' => SITE_URL . '/' . $data['citySlug'] . '/' . $data['slug']],
-    ],
+    // Where the town is the home page, "Home" and the town are one step.
+    'itemListElement' => breadcrumb_items([
+        ['Home', SITE_URL . '/'],
+        [$data['cityName'], SITE_URL . city_guide_href($data['citySlug'])],
+        [$data['title'], SITE_URL . '/' . $data['citySlug'] . '/' . $data['slug']],
+    ]),
 ], JSON_UNESCAPED_SLASHES) ?>
 </script>
 

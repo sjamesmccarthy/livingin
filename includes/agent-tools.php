@@ -11,7 +11,7 @@ function agent_contact_info(): array
         'agents' => ['James McCarthy', 'Michele McCarthy'],
         'phone' => '+1-775-391-0565',
         'email' => 'mccarthygroup@mccarthygrouprealty.com',
-        'address' => '308 N Curry St Ste 202, Carson City, NV 89703',
+        'address' => '308 N Curry St Ste 101, Carson City, NV 89703',
         'contactPage' => 'https://mccarthygrouprealty.com/contact',
     ];
 }

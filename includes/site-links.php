@@ -16,12 +16,16 @@ $cityDomains = [
     'carson-city' => 'https://livingincarsoncity.com',
     'minden' => 'https://livinginminden.com',
     'gardnerville' => 'https://livingingardnerville.com',
+    'dayton' => 'https://livingindaytonvalley.com',
+    'fernley' => 'https://livinginfernley.com',
+    'yerington' => 'https://livinginyerington.com',
+    'fallon' => 'https://livinginfallon.com',
 ];
 
 // Cities whose domain serves that city's guide directly at "/" (as opposed
 // to livinginrenosparks.com, whose "/" is a combined Reno+Sparks landing
 // page and whose city guides live at "/reno" and "/sparks").
-$cityDomainRoots = ['carson-city', 'minden', 'gardnerville'];
+$cityDomainRoots = ['carson-city', 'minden', 'gardnerville', 'dayton', 'fernley', 'fallon', 'yerington'];
 
 function main_site_href(string $path): string
 {
@@ -43,6 +47,11 @@ function city_guide_href(string $citySlug, ?string $neighborhoodSlug = null): st
     $path = '/' . $citySlug . ($neighborhoodSlug ? '/' . $neighborhoodSlug : '');
 
     if (in_array($citySlug, $localCitySlugs ?? [], true)) {
+        // A town with its own domain serves its guide at "/", its canonical URL.
+        if (!$neighborhoodSlug && $localCitySlugs === [$citySlug] && in_array($citySlug, $cityDomainRoots, true)) {
+            return '/';
+        }
+
         return $path;
     }
 

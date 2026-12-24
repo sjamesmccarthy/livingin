@@ -7,4 +7,4 @@ define('MAIN_SITE_URL', 'https://mccarthygrouprealty.com');
 
 // City slugs whose pages live in this repo; header/footer links to them stay
 // root-relative instead of resolving to their own domain.
-$localCitySlugs = ['dayton', 'washoe-valley', 'incline-village', 'spanish-springs', 'verdi', 'fernley', 'yerington', 'smith-valley'];
+$localCitySlugs = ['washoe-valley', 'incline-village', 'spanish-springs', 'verdi', 'smith-valley'];

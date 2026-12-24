@@ -52,6 +52,7 @@ $footerNavColumns = [
             ['label' => 'Spanish Springs', 'href' => city_guide_href('spanish-springs')],
             ['label' => 'Verdi', 'href' => city_guide_href('verdi')],
             ['label' => 'Fernley', 'href' => city_guide_href('fernley')],
+            ['label' => 'Fallon', 'href' => city_guide_href('fallon')],
             ['label' => 'Yerington', 'href' => city_guide_href('yerington')],
             ['label' => 'Smith Valley', 'href' => city_guide_href('smith-valley')],
         ],
@@ -107,7 +108,7 @@ $footerYear = date('Y');
         <div>
           <p class="name">McCarthy Group</p>
           <p class="brokerage">Dickson Realty</p>
-          <p class="address">308 N Curry St Ste 202<br>Carson City, NV 89703</p>
+          <p class="address">308 N Curry St Ste 101<br>Carson City, NV 89703</p>
           <a class="phone" href="tel:+17758826300">(775) 882-6300</a>
         </div>
       </div>

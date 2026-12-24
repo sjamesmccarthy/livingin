@@ -31,7 +31,7 @@ $jsonLd = [
         'email' => 'mccarthygroup@mccarthygrouprealty.com',
         'image' => 'https://mccarthygrouprealty.com/mccarthy-group-logo-2048-gold.jpg',
         'logo' => 'https://mccarthygrouprealty.com/mccarthy-group-logo-2048-gold.jpg',
-        'address' => ['@type' => 'PostalAddress', 'streetAddress' => '308 N Curry St Ste 202', 'addressLocality' => 'Carson City', 'addressRegion' => 'NV', 'postalCode' => '89703', 'addressCountry' => 'US'],
+        'address' => ['@type' => 'PostalAddress', 'streetAddress' => '308 N Curry St Ste 101', 'addressLocality' => 'Carson City', 'addressRegion' => 'NV', 'postalCode' => '89703', 'addressCountry' => 'US'],
         'parentOrganization' => ['@type' => 'Organization', 'name' => 'Dickson Realty'],
         'sameAs' => [
             'https://facebook.com/REALTORsoldnevada',
@@ -71,6 +71,20 @@ $jsonLd = [
 <meta name="description" content="<?= htmlspecialchars($pageDescription) ?>">
 <link rel="canonical" href="<?= htmlspecialchars(SITE_URL . $canonicalPath) ?>">
 <meta name="robots" content="index, follow">
+<?php
+// Share image: this page's header photo, or the logo where that is an SVG placeholder.
+$heroCity = $data['citySlug'] ?? $data['slug'] ?? '';
+$heroFile = hero_image($heroCity);
+$ogImage = is_file(__DIR__ . '/..' . $heroFile) ? SITE_URL . $heroFile : SITE_URL . '/assets/images/mccarthy-group-logo-2048-gold.jpg';
+?>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="McCarthy Group">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="<?= htmlspecialchars($pageTitle) ?>">
+<meta property="og:description" content="<?= htmlspecialchars($pageDescription) ?>">
+<meta property="og:url" content="<?= htmlspecialchars(SITE_URL . $canonicalPath) ?>">
+<meta property="og:image" content="<?= htmlspecialchars($ogImage) ?>">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="<?= htmlspecialchars(main_site_href('/favicon.ico')) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

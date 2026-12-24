@@ -31,7 +31,12 @@ function md_inline(DOMNode $n): string
         if ($c->nodeType !== XML_ELEMENT_NODE) continue;
         $t = strtolower($c->nodeName);
         $inner = md_inline($c);
-        if ($t === 'a' && $c->getAttribute('href') !== '') $s .= '[' . trim($inner) . '](' . $c->getAttribute('href') . ')';
+        if ($t === 'a' && $c->getAttribute('href') !== '') {
+            $href = $c->getAttribute('href');
+            if (str_starts_with($href, '/') && !str_starts_with($href, '//')) $href = SITE_URL . $href;
+            elseif (str_starts_with($href, '#')) $href = '';
+            $s .= $href === '' ? $inner : '[' . trim($inner) . '](' . $href . ')';
+        }
         elseif ($t === 'strong' || $t === 'b') $s .= '**' . trim($inner) . '**';
         elseif ($t === 'em' || $t === 'i') $s .= '*' . trim($inner) . '*';
         elseif ($t === 'br') $s .= "\n";
@@ -65,7 +70,8 @@ function md_block(DOMNode $n): string
     return $out;
 }
 
-$md = ($title !== '' ? "# $title\n\n" : '') . 'Source: ' . $origin . $path . "\n\n" . trim(preg_replace("/\n{3,}/", "\n\n", md_block($root))) . "\n";
+$md = ($title !== '' ? "# $title\n\n" : '') . 'Source: ' . SITE_URL . $path . "\n\n" . trim(preg_replace("/\n{3,}/", "\n\n", md_block($root))) . "\n";
 header('Content-Type: text/markdown; charset=utf-8');
 header('Vary: Accept');
+header('Link: <' . SITE_URL . $path . '>; rel="canonical"');
 echo $md;
