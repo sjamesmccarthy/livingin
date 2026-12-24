@@ -1096,6 +1096,20 @@ realscout-simple-search {
   min-width: 160px;
 }
 
+/* Desktop: keep all five link columns on one row, spread across the footer. */
+@media (min-width: 1024px) {
+  .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .footer-columns > div {
+    min-width: 0;
+  }
+}
+
 .footer-columns h3 {
   font-size: 0.75rem;
   font-weight: 700;
